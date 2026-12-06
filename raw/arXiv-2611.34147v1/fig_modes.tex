@@ -1,0 +1,62 @@
+% Figure 1: harness-driven vs. model-driven context management.
+% Coordinates follow the 720-unit-wide SVG schematic in build_blog.py (svg_modes); y grows downward.
+\begin{tikzpicture}[x=\linewidth/720, y=-\linewidth/720, every node/.style={inner sep=0pt, outer sep=0pt}]
+  \tikzset{
+    b/.style={draw=diagstroke, line width=0.5pt, rounded corners=1.5pt},
+    task/.style={b, fill=diagtask},
+    ev/.style={b, fill=white},
+    sel/.style={b, fill=diagamberfill, draw=nvamber},
+    sum/.style={b, fill=diaggreenfill, draw=nvgreen},
+    arch/.style={b, fill=white, draw=diagarch, dash pattern=on 2pt off 1.5pt},
+    hd/.style={anchor=base west, font=\sffamily\bfseries\small, text=diagink},
+    sub/.style={anchor=base west, font=\sffamily\scriptsize, text=diagmute},
+    row/.style={anchor=base west, font=\sffamily\scriptsize, text=diagmute},
+    note/.style={anchor=base west, font=\sffamily\tiny, text=diagmute},
+    notec/.style={note, anchor=base},
+  }
+  % \blk{x}{y}{w}{h}{style}{label}
+  \newcommand{\blk}[6]{\draw[#5] (#1,#2) rectangle ++(#3,#4);
+    \node[font=\sffamily\tiny, text=diagink] at ({#1+#3/2},{#2+#4/2}) {#6};}
+
+  % ---------------- harness-driven ----------------
+  \node[hd]  at (0,16) {Harness-driven};
+  \node[sub] at (0,34) {The harness decides when to compact};
+  \node[row] at (0,66) {Before};
+  \blk{70}{48}{58}{34}{task}{Task}
+  \foreach \i [evaluate=\i as \n using int(\i+1)] in {0,...,11}
+    {\blk{134+\i*38}{48}{34}{34}{ev}{e\n}}
+  \draw[diagmute, line width=0.8pt, dash pattern=on 2pt off 1.5pt] (596,40) -- (596,92);
+  \node[note] at (602,62) {usage crosses 80\%};
+  \node[note] at (602,77) {$\rightarrow$ harness asks a model};
+  \node[note] at (602,91) {to summarize};
+
+  \node[row] at (0,126) {After};
+  \blk{70}{108}{58}{34}{task}{Task}
+  \blk{134}{108}{150}{34}{sum}{Summary of e1--e2}
+  \foreach \i [evaluate=\i as \n using int(\i+3)] in {0,...,9}
+    {\blk{290+\i*38}{108}{34}{34}{ev}{e\n}}
+  \node[note] at (134,158) {Initial instructions and the 10 most recent events are kept verbatim.};
+
+  \draw[diagline] (0,172) -- (720,172);
+
+  % ---------------- model-driven ----------------
+  \node[hd]  at (0,188) {Model-driven};
+  \node[sub] at (0,206) {The model decides when and what to compact};
+  \node[row] at (0,238) {Before};
+  \blk{70}{220}{58}{34}{task}{Task}
+  \foreach \i [evaluate=\i as \n using int(\i+1)] in {0,...,11}{
+    \ifnum\i<2 \def\st{ev}\else\ifnum\i>8 \def\st{ev}\else\def\st{sel}\fi\fi
+    \blk{134+\i*38}{220}{34}{34}{\st}{e\n}}
+  \draw[nvamber, line width=0.8pt] (210,262) -- ++(0,6) -- ++(262,0) -- ++(0,-6);
+  \node[notec] at (343,282) {model picks e3--e9 and writes a summary};
+  \node[note] at (602,240) {usage indicator: 85\%};
+
+  \node[row] at (0,328) {After};
+  \blk{70}{310}{58}{34}{task}{Task}
+  \blk{134}{310}{34}{34}{ev}{e1}
+  \blk{172}{310}{34}{34}{ev}{e2}
+  \blk{210}{310}{150}{34}{sum}{Summary of e3--e9}
+  \foreach \i [evaluate=\i as \n using int(\i+10)] in {0,...,2}
+    {\blk{366+\i*38}{310}{34}{34}{ev}{e\n}}
+  \blk{494}{310}{124}{34}{arch}{archive (by tag)}
+\end{tikzpicture}
