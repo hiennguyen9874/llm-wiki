@@ -1,6 +1,7 @@
 # Wiki Update Log
 
 ## 2026-12-06
+- **Ingest**: Compiled [Context Language Models](../raw/arXiv-2609.37725v1/paper.tex); created three concepts and updated model-driven context and suffix-cache relationships and evidence.
 - **Ingest**: Compiled [Jake Wang's context-management article](../raw/models-can-manage-their-own-context/index.md); updated model-driven harness recommendations and cache-cost evidence.
 - **Ingest**: Compiled the [DAIR.AI Academy capture](../raw/letting-models-manage-their-own-context-where-we-stand-2611-34147/index.md); updated benchmark evidence with the report's first-page date and capture limits.
 - **Ingest**: Compiled the [BlockFrame Labs article](../raw/let-the-model-manage-its-own-context-it-scores-higher-on-fewer-tokens/index.md); updated model-driven context management with Opus's reported early-compaction behavior and source limits.

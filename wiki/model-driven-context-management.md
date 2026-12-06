@@ -5,7 +5,7 @@ description: Agent models decide when and how to compact their own history, with
 tags: [ai-agents, context-management]
 status: stable
 created: 2026-12-06
-generated: { by: llm-wiki-agent/1, at: '2026-12-06T06:23:01Z' }
+generated: { by: llm-wiki-agent/1, at: '2026-12-06T11:58:14Z' }
 sources:
   - id: nvidia-context
     resource: ../raw/2026-11-23-model-driven-context-management/index.md
@@ -47,6 +47,7 @@ The article illustrates `self.events.collapse("3", "17", summary_text=...)` and 
 - **Evaluated by:** [Context management benchmark findings](context-management-benchmark-findings.md) reports NVIDIA's experimental comparison and its limits.
 - **Implemented by:** [CTXAgent context management](ctxagent-context-management.md) describes a separate two-tool handoff and curation design.
 - **Implemented by:** [Freehand agent harness](freehand-agent-harness.md) instead exposes the active provider-native transcript for direct editing.
+- **Extended by:** [Context language models](context-language-models.md) expose the live context as a file and investigate learning edit strategies.
 - **Uses:** [Suffix KV cache reuse](suffix-kv-cache-reuse.md) can reduce recomputation following edits; shorter active context alone does not guarantee cheaper inference.
 
 ## Source and coverage
