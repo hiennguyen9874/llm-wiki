@@ -5,7 +5,7 @@ description: How Pi Roam is extended with session widgets and instance plugins, 
 tags: [ml, agents, coding-agents, pi]
 status: stable
 created: 2026-12-27
-generated: { by: llm-wiki-agent/1, at: 2026-12-27T07:20:29Z }
+generated: { by: llm-wiki-agent/1, at: 2026-12-27T08:00:00Z }
 stale_after: 2027-03-27
 sources:
   - id: roam-walkthrough
@@ -28,11 +28,37 @@ sources:
     resource: "../raw/Pi Roam: Every AI Lab Is Going To Copy This... It's Brilliant.md"
     kind: transcript
     title: "Pi Roam: Every AI Lab Is Going To Copy This... It's Brilliant (video transcript)"
+  - id: roam-teardown
+    resource: ../raw/2135194320194179431/index.md
+    scope: ../raw/2135194320194179431/
+    kind: article
+    revision: "Pi Roam runtime snapshot ee5a7742"
+    title: "Pi 官方做了一个 Agentic OS (Pi Roam architecture teardown, @chasen_liao)"
+  - id: roam-handson
+    resource: ../raw/2135297519722615038/index.md
+    scope: ../raw/2135297519722615038/
+    kind: social-post
+    title: "Post by @zujingpgg on X: running Pi Roam on a headless Ubuntu server"
+  - id: roam-breakdown
+    resource: ../raw/2135538716898914393/index.md
+    scope: ../raw/2135538716898914393/
+    kind: social-post
+    title: "Post by @xiaomovps on X: Pi Roam technical breakdown"
+  - id: roam-styles
+    resource: ../raw/2136693522631950753/index.md
+    scope: ../raw/2136693522631950753/
+    kind: social-post
+    title: "Post by @xiaomovps on X: how Armin and Mario use Pi Roam"
+  - id: roam-design
+    resource: ../raw/design/index.md
+    scope: ../raw/design/
+    kind: documentation
+    title: Designing Pi Roam plugins (rcarmo/pi-roam-plugins)
 ---
 
 # Pi Roam Plugins and Widgets
 
-[Pi Roam](pi-roam.md) can be extended at two weights: a widget, a small and fairly disposable HTML page used within a session, and a plugin, a reusable addition to the instance. The agent can build both on request. Everything here is **reported** from narrated demos and was not independently checked.[^roam-walkthrough]
+[Pi Roam](pi-roam.md) can be extended at two weights: a widget, a small and fairly disposable HTML page used within a session, and a plugin, a reusable addition to the instance. The agent can build both on request. Everything here is **reported**, mostly from narrated demos, unless labeled otherwise, and was not independently checked.[^roam-walkthrough]
 
 ## Widget or plugin
 
@@ -45,6 +71,10 @@ sources:
 Plugins are listed in global settings, both built-in and self-made, and can be turned off. They can contribute agent tools, model providers, settings, and items in sessions or the sidebar. MCP support is itself a plugin.[^roam-walkthrough] Plugins can act in the UI, the harness, or both.[^roam-demo]
 
 A further video agrees that plugins are available in all sessions, while a widget belongs to a single one; its example is a disk-space widget in the right sidebar.[^roam-overview]
+
+A third-party code walkthrough reports that a plugin is split into *facets* for the browser, server, and session worker, and that `pi-roam apply` distributes changes to them; see [Pi Roam Runtime Architecture](pi-roam-runtime-architecture.md).[^roam-teardown]
+
+A post by an author who says they read the source adds that plugins are assembled in TypeScript, that widgets are iframes, and that the agent can change tools, models, widgets, and the interface on the spot.[^roam-breakdown]
 
 ## Self-made plugin examples
 
@@ -64,6 +94,14 @@ A separate video shows conflicting feedback arriving this way: the host clicked 
 
 **Synthesis (security):** a widget click by a link guest reaches the agent as that guest's message. Since [Pi Roam](pi-roam.md) does not yet sandbox the shell, share such a session only with people you would trust with the machine.[^roam-walkthrough]
 
+## Example: shared counter
+
+A user asked for a native HTML widget, "Roam Counter", with a large number, +1, −1 and reset buttons, an online count, light and dark modes, `pi.state` for persistence and live multi-user sync, and `pi.presence` for who is online. A second participant who joined by share link changed the same number in real time.[^roam-handson]
+
+**Observed** in the screenshots: the widget opens beside the chat with a version selector ("Version 1"), and the agent reports every requirement done. An incognito browser view shows the widget on its own page with "2 online"; the app view shows "1 online". Persistence and dark mode are not shown, and the widget code was not inspected.[^roam-handson]
+
+The same user highlights that the agent understands the interfaces it generates, so features and interactions can be changed by continuing the conversation. Sharing a single widget worked, but its entry point was hard to find.[^roam-handson]
+
 ## Example: Kanban board that starts agents
 
 The presenter asked the agent (running a Mistral model) to build a plugin for a project workspace, and to discuss the design before implementing it.[^roam-walkthrough]
@@ -80,6 +118,12 @@ The presenter asked the agent (running a Mistral model) to build a plugin for a 
 **Not established:** whether drag and drop worked, and whether the commits were reliably made. For the second card the presenter first saw no commit, then guessed that one had been made.[^roam-walkthrough]
 
 **Synthesis:** without worktrees, cards run in parallel would edit the same folder and could mix each other's changes into commits. The demo did not try this.[^roam-walkthrough]
+
+A later post reports that Armin built his own board, Kanbanestrator, as a personal demo with no public repository, and that Mario instead has sub-agents keep a progress widget up to date. Both are covered in [Pi Roam Agent Orchestration](pi-roam-agent-orchestration.md).[^roam-styles]
+
+## Community plugins and design guidance
+
+A third-party repository, `rcarmo/pi-roam-plugins`, collects plugins and publishes interface guidance for authors; see [Pi Roam Community Plugin Catalogue](pi-roam-community-plugin-catalogue.md) and [Pi Roam Plugin UI Design](pi-roam-plugin-ui-design.md).[^roam-design]
 
 ## Changing the app itself
 
@@ -99,13 +143,15 @@ The same video shows a guest, joining in a browser as a designer, working on the
 
 - A disk cleanup plugin acts on real files on an unsandboxed machine. **Synthesis:** review what it proposes to delete; the video shows scanning, not safeguards.[^roam-overview]
 - Building and sharing plugins is very much work in progress, according to the presenter.[^roam-walkthrough]
-- Roam had no browser at the time, so the presenter opened the HTML game in a separate one.[^roam-walkthrough]
+- Roam had no browser at the time of the walkthrough, so the presenter opened the HTML game in a separate one.[^roam-walkthrough] A later screenshot shows a browser pane shared by the user and Pi, and work on a "Browser plugin"; the sources do not say when it shipped or whether it is built in.[^roam-styles]
 
 ## Relationships
 
 - Part of: [Pi Roam](pi-roam.md)
 
 ## Coverage and limits
+
+The hands-on post was used here for the shared counter; its coverage is recorded in [Pi Roam](pi-roam.md).[^roam-handson]
 
 The comparison video transcript was used here for self-made changes and the shared board; its other findings are in [Pi Roam](pi-roam.md). It has no timestamps, and the video was not available. "PyRoam" and "Pyrom" are read as Pi Roam (**synthesis**).[^roam-comparison]
 
@@ -122,3 +168,8 @@ Speech-to-text garbles names and words: "Pyrol" and "PyROM" are read as Pi Roam,
 [^roam-review]: [Pi Roam is INSANE (All AI labs will steal it)](../raw/Pi%20Roam%20is%20INSANE%20%28All%20AI%20labs%20will%20steal%20it%29.md), video transcript, unnamed presenter, undated. Locator: "I can click here on share" (widget feedback from host and guest).
 [^roam-comparison]: [Pi Roam is SO MUCH Better Than You Think! (vs T3, Orca)](../raw/Pi%20Roam%20is%20SO%20MUCH%20Better%20Than%20You%20Think%21%20%28vs%20T3%2C%20Orca%29.md), video transcript, unnamed presenter, undated. No timestamps, so locators are opening phrases: "you can extend the application itself" (voice mode); "I have here a mission control"; "go to the preferences" (appearance); "I already shared the link" (guest on the board).
 [^roam-overview]: [Pi Roam: Every AI Lab Is Going To Copy This... It's Brilliant](../raw/Pi%20Roam%3A%20Every%20AI%20Lab%20Is%20Going%20To%20Copy%20This...%20It%27s%20Brilliant.md), video transcript, unnamed presenter, undated. No timestamps, so locators are opening phrases: "One thing that is also familiar" (Santa, disk cleanup, other plugins); "we can also have widgets"; "this microphone, this is also a plugin".
+[^roam-teardown]: @chasen_liao, [Pi Roam architecture teardown](../raw/2135194320194179431/index.md), post on X, 2026-12-22, <https://x.com/chasen_liao/status/2135194320194179431>. Locators: "插件机制：Facet 与 Registry".
+[^roam-handson]: @zujingpgg, [post on running Pi Roam](../raw/2135297519722615038/index.md), X, 2026-12-22, <https://x.com/zujingpgg/status/2135297519722615038>. Locators: "另一个亮点是生成式 UI" (iteration); "多人共享 Widget"; "单独分享 Widget"; [widget request](../raw/2135297519722615038/assets/HaIYPn3bYAARyV_.jpg); [shared view](../raw/2135297519722615038/assets/HaIYO-4agAAN3aa.jpg).
+[^roam-breakdown]: @xiaomovps, [Pi Roam technical breakdown](../raw/2135538716898914393/index.md), Chinese post on X, 2026-12-23, <https://x.com/xiaomovps/status/2135538716898914393>. Locators: point 3.
+[^roam-styles]: @xiaomovps, [how Armin and Mario use Pi Roam](../raw/2136693522631950753/index.md), Chinese post on X, 2026-12-26, <https://x.com/xiaomovps/status/2136693522631950753>. Locators: Armin and Mario paragraphs; [browser pane](../raw/2136693522631950753/assets/HacParBaYAAxIjX.jpg).
+[^roam-design]: rcarmo/pi-roam-plugins, [Designing Pi Roam plugins](../raw/design/index.md), <https://rcarmo.github.io/pi-roam-plugins/design/>, undated. Locator: introduction and "Reusable components".
