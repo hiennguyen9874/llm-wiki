@@ -4,10 +4,10 @@ Instance configuration under the base contract [`AGENTS.md`](AGENTS.md). Initial
 
 ## Identity
 
-- **Name:** Personal knowledge base
-- **Purpose:** A general-purpose personal knowledge base. It is not bound to one subject; any domain the human curates is eligible.
-- **Inclusion test:** a source or question is in scope when the human supplies or requests it and it yields durable knowledge. Any subject qualifies.
-- **Exclusions:** material the human marks as off-limits.
+- **Name:** Pi Roam knowledge base
+- **Purpose:** Understand, evaluate, run, and extend Pi Roam, Earendil's self-hosted, multiplayer agent platform.
+- **Inclusion test:** a source or question is in scope when it yields durable knowledge about Pi Roam: its architecture, plugins and widgets, deployment, access control and security, Pi Radius, usage workflows, or comparisons with alternatives. Pi, Pi Durable, and Chord qualify only as far as they explain Pi Roam.
+- **Exclusions:** standalone Pi Durable internals (kept in the `kbs/pi-durable` branch); general LLM, RAG, or agent material with no Pi Roam connection; material the human marks as off-limits.
 
 ## Domains
 
@@ -15,7 +15,7 @@ Domains emerge from ingested knowledge. Register a domain when it recurs across 
 
 | Domain | Focus | Course profile | Rules |
 | --- | --- | --- | --- |
-| `ml` | Machine learning, LLM architecture, and LLM-assisted knowledge systems | `ml` | Use `stale_after` for framework APIs, model releases, and benchmarks. |
+| `pi-roam` | Pi Roam platform, plugins and widgets, deployment, security, Pi Radius, and comparisons | `general` | Use `stale_after` for features, APIs, pricing, and compatibility. Label vendor and social-post claims as Reported unless checked against code or docs. |
 
 - Name domains as the human does; they may be broad (`health`) or narrow (`home-network`).
 - A concept belongs to its primary domain through tags and, once groups exist, its group path.
